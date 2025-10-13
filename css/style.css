@@ -389,24 +389,24 @@ figure {
               width: 100%; } }
 
 body.offcanvas {
-  overflow-x: hidden; }
-  body.offcanvas #colorlib-aside {
-    -moz-transform: translateX(0);
-    -webkit-transform: translateX(0);
-    -ms-transform: translateX(0);
-    -o-transform: translateX(0);
-    transform: translateX(0);
-    width: 300px;
-    background: #f2f3f7;
-    z-index: 999;
-    position: fixed; }
-  body.offcanvas #colorlib-main, body.offcanvas .colorlib-nav-toggle {
-    top: 0;
-    -moz-transform: translateX(300px);
-    -webkit-transform: translateX(300px);
-    -ms-transform: translateX(300px);
-    -o-transform: translateX(300px);
-    transform: translateX(300px); }
+  overflow-x: hidden;
+}
+
+/* show the sidebar */
+body.offcanvas #colorlib-aside {
+  transform: translateX(0);
+  width: 300px;
+  background: var(--bg-2);   /* theme-aware */
+  z-index: 999;
+  position: fixed;
+}
+
+/* move only the main content, NOT the toggle */
+body.offcanvas #colorlib-main {
+  top: 0;
+  transform: translateX(300px);
+}
+
 
 .colorlib-narrow-content {
   padding: 0 2.5em; }
@@ -1128,18 +1128,18 @@ body.offcanvas {
 
 .colorlib-social {
   padding: 0;
-  margin: 0;
+  margin: 20px 0 0 0;
   text-align: center; }
   .colorlib-social li {
     padding: 0;
-    margin: 0;
+    margin: 0 6px;
     list-style: none;
     display: -moz-inline-stack;
     display: inline-block;
     zoom: 1;
     *display: inline; }
     .colorlib-social li a {
-      font-size: 22px;
+      font-size: 20px;
       color: #000;
       padding: 10px;
       display: -moz-inline-stack;
@@ -1758,4 +1758,159 @@ html[data-theme="dark"] {
 .timeline-centered .timeline-entry .timeline-entry-inner .timeline-label li,
 .timeline-centered .timeline-entry .timeline-entry-inner .timeline-label span {
   color: var(--text);
+}
+
+/* === FIX: burger placement & color vs top banner === */
+
+:root {
+  --banner-height: 42px;   /* adjust if your banner is taller */
+}
+
+/* Desktop & tablet */
+@media (min-width: 769px) {
+  .top-banner {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--banner-height);
+    background: var(--bg-2);
+    z-index: 1003;
+  }
+
+  body {
+    padding-top: var(--banner-height);
+  }
+
+  #colorlib-aside {
+    top: var(--banner-height);
+  }
+
+  /* 🧭 Burger fix */
+  .colorlib-nav-toggle {
+    position: fixed;
+    top: calc(var(--banner-height) + 8px);
+    left: 10px;
+    z-index: 1100;
+  }
+
+  /* 🌓 Make burger visible on all themes */
+  .colorlib-nav-toggle i,
+  .colorlib-nav-toggle i::before,
+  .colorlib-nav-toggle i::after {
+    background: var(--text) !important;
+  }
+
+  /* Ensure hover doesn’t change visibility */
+  .colorlib-nav-toggle:hover i::before,
+  .colorlib-nav-toggle:hover i::after {
+    background: var(--primary) !important;
+  }
+}
+
+/* Mobile view */
+@media (max-width: 768px) {
+  .top-banner {
+    position: static;
+    height: auto;
+  }
+
+  .colorlib-nav-toggle {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1100;
+  }
+
+  .colorlib-nav-toggle i,
+  .colorlib-nav-toggle i::before,
+  .colorlib-nav-toggle i::after {
+    background: var(--text) !important;
+  }
+}
+
+
+/* ===== Custom Top Banner ===== */
+.top-banner {
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 42px;
+  line-height: 42px;
+  text-align: center;
+  font-size: 14px;
+  z-index: 1200;
+  background: var(--primary);
+  color: #fff;
+  font-family: "Quicksand", Arial, sans-serif;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+}
+.top-banner a {
+  color: #fff;
+  font-weight: 600;
+  text-decoration: underline;
+}
+.top-banner a:hover {
+  color: #e2e8f0;
+}
+
+/* Dark mode tweak */
+html[data-theme="dark"] .top-banner {
+  background: #2c3e50;
+  color: #f5f6fa;
+}
+
+/* Mobile: smaller, no overlap */
+@media (max-width: 768px) {
+  .top-banner {
+    position: static;
+    height: auto;
+    line-height: normal;
+    font-size: 13px;
+    padding: 8px 0;
+  }
+}
+
+
+
+/* Make the sidebar a flex column so footer can sit at the bottom */
+#colorlib-aside {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;           /* already similar via js-fullheight; this enforces layout */
+}
+
+/* Let the nav fill the vertical space; footer goes to bottom */
+#colorlib-main-menu {
+  flex: 1 1 auto;
+}
+
+.colorlib-footer {
+  margin-top: auto;        /* pushes footer down */
+  text-align: center;
+  padding: 16px 20px 24px;
+}
+
+/* Socials style */
+.colorlib-footer .colorlib-social {
+  margin: 10px 0 0 0;
+  padding: 0;
+}
+
+.colorlib-footer .colorlib-social li {
+  display: inline-block;
+  margin: 0 6px;
+}
+
+.colorlib-footer .colorlib-social li a {
+  font-size: 20px;
+  color: var(--muted);
+  transition: color .25s ease, transform .25s ease;
+}
+
+.colorlib-footer .colorlib-social li a:hover {
+  color: var(--primary);
+  transform: translateY(-1px);
 }
