@@ -12,7 +12,9 @@
   <meta property="og:type" content="profile" />
   <meta property="profile:first_name" content="Ilkin" />
   <meta property="profile:last_name" content="Azimzade" />
-  <meta property="og:image:alt" content="Portrait of Ilkin Azimzade" />
+  <meta property="og:image:alt" content="Official professional portrait of Ilkin Azimzade" />
+  <meta property="og:image:width" content="853" />
+  <meta property="og:image:height" content="936" />
   <meta property="og:url" content="https://www.lknzmzd.net/" />
   <meta property="og:title" content="Ilkin Azimzade | Automation Systems Specialist" />
   <meta property="og:description" content="Warehouse automation, technical operations, internal tools and practical system building." />
@@ -34,7 +36,15 @@
       "@type": "Person",
       "name": "Ilkin Azimzade",
       "url": "https://www.lknzmzd.net/",
-      "image": "https://www.lknzmzd.net/assets/profile.jpg",
+      "image": {
+        "@type": "ImageObject",
+        "@id": "https://www.lknzmzd.net/#portrait",
+        "url": "https://www.lknzmzd.net/assets/profile.jpg",
+        "contentUrl": "https://www.lknzmzd.net/assets/profile.jpg",
+        "caption": "Official professional portrait of Ilkin Azimzade",
+        "width": 853,
+        "height": 936
+      },
       "jobTitle": "Automation Systems Specialist",
       "email": "mailto:ilkinazimzade@lknzmzd.com",
       "address": {
@@ -59,6 +69,9 @@
         "Incident Diagnostics",
         "Software Tools"
       ]
+    },
+    "primaryImageOfPage": {
+      "@id": "https://www.lknzmzd.net/#portrait"
     }
   }
   </script>
@@ -117,7 +130,7 @@
       </div>
       <aside class="hero-panel reveal" aria-label="Profile summary">
         <div class="portrait-wrap">
-          <img src="assets/profile.jpg" width="400" height="400" alt="Portrait of Ilkin Azimzade" />
+          <img src="assets/profile.jpg" width="853" height="936" alt="Official professional portrait of Ilkin Azimzade" />
           <span class="scan-line" aria-hidden="true"></span>
         </div>
         <dl class="identity-grid">
